@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-calcetto}
+      POSTGRES_USER: ${POSTGRES_USER:-calcetto}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-calcetto-local-only}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - calcetto-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  calcetto-postgres-data:

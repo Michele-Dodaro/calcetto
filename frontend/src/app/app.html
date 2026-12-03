@@ -1,0 +1,11 @@
+<main class="shell">
+  <h1>Calcetto</h1>
+
+  @if (matchService.currentPlayerId()) {
+    <div class="user-bar">
+      <app-player-picker />
+    </div>
+  }
+
+  <router-outlet />
+</main>

@@ -1,0 +1,15 @@
+INSERT INTO players (id, name) VALUES
+    ('p-01', 'Mario'),
+    ('p-02', 'Luca'),
+    ('p-03', 'Giulia'),
+    ('p-04', 'Andrea'),
+    ('p-05', 'Sara'),
+    ('p-06', 'Marco'),
+    ('p-07', 'Elena'),
+    ('p-08', 'Paolo'),
+    ('p-09', 'Chiara'),
+    ('p-10', 'Fabio'),
+    ('p-11', 'Laura'),
+    ('p-12', 'Simone'),
+    ('p-13', 'Valentina'),
+    ('p-14', 'Davide');

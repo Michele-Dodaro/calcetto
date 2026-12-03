@@ -1,0 +1,12 @@
+.actions { display: flex; gap: .5rem; margin: 1rem 0; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: var(--accent, #ffd54f); color: #1b5e20; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; }
+.button.secondary { background: var(--surface); color: #fff; border: 2px solid rgba(255,255,255,.8); }
+.empty { color: #f0f5f0; }
+.match-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.match-card { display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem; border-radius: .5rem; background: var(--surface); text-decoration: none; color: #fff; }
+.match-card:hover { background: var(--surface-raised); }
+.count { color: #f0f5f0; }
+.cal-section, .list-section { margin-bottom: 1.5rem; }
+.hint { font-size: .95rem; color: #f0f5f0; }
+h3 { border-bottom: 2px solid rgba(255,255,255,.6); padding-bottom: .25rem; }
+

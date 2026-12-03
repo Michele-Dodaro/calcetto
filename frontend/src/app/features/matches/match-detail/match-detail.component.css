@@ -1,0 +1,20 @@
+.missing { font-size: 1.05rem; }
+.answer-row { display: flex; gap: .5rem; margin: .75rem 0; }
+.button { padding: .5rem 1rem; border-radius: .5rem; background: var(--accent, #ffd54f); color: #1b5e20; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; }
+.button:disabled { background: #e2e8e2; color: #34443a; border: 1px solid #fff; cursor: not-allowed; }
+.button.secondary { background: var(--surface); color: #fff; border: 2px solid rgba(255,255,255,.8); }
+.button.warn { background: #ffb199; color: #5a1b0c; }
+.notice { color: #fff1a8; }
+.current { color: #f0f5f0; }
+.error { color: #ffe1e1; font-weight: 600; }
+.empty { color: #f0f5f0; font-size: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+section { border: 2px solid var(--line, #fff); border-radius: .5rem; padding: .75rem 1rem; background: var(--surface); }
+h3 { margin-top: 0; font-size: 1.15rem; }
+h3 small { display: block; font-size: .95rem; font-weight: 400; color: #e4eee5; }
+.badge { padding: .2rem .65rem; border-radius: 1rem; font-size: .9rem; font-weight: 700; border: 1px solid var(--line, #fff); }
+.badge-aperta { background: #bbdefb; color: #0d47a1; }
+.badge-confermata { background: var(--accent, #ffd54f); color: #1b5e20; }
+.badge-a_rischio { background: #ff8a65; color: #bf360c; }
+.badge-chiusa { background: #eceff1; color: #455a64; }
+

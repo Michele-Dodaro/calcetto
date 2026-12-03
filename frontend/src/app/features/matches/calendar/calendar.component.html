@@ -1,0 +1,35 @@
+<div class="calendar">
+  <div class="cal-header">
+    <button type="button" class="nav" (click)="prevMonth()" aria-label="Mese precedente">‹</button>
+    <span class="month-label">{{ monthLabel() }}</span>
+    <button type="button" class="nav" (click)="nextMonth()" aria-label="Mese successivo">›</button>
+  </div>
+
+  <div class="cal-grid">
+    @for (wd of weekdays; track wd) {
+      <span class="wd">{{ wd }}</span>
+    }
+    @for (cell of grid(); track $index) {
+      @if (cell.inMonth) {
+        <button
+          type="button"
+          class="day"
+          [class.past]="cell.isPast && disablePast()"
+          [class.today]="cell.isToday"
+          [class.selected]="cell.date === selectedDate()"
+          [class.has-matches]="cell.matches > 0"
+          [disabled]="cell.isPast && disablePast()"
+          [attr.aria-pressed]="cell.date === selectedDate()"
+          (click)="select(cell)"
+        >
+          <span class="num">{{ cell.day }}</span>
+          @if (cell.matches > 0) {
+            <span class="dot" [attr.aria-label]="cell.matches + ' partita/e'"></span>
+          }
+        </button>
+      } @else {
+        <span class="day empty"></span>
+      }
+    }
+  </div>
+</div>

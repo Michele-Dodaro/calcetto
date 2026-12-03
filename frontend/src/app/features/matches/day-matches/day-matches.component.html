@@ -1,0 +1,29 @@
+<a routerLink="/matches">← Calendario</a>
+<h2>Partite del {{ prettyDate() }}</h2>
+
+@if (matches().length === 0) {
+  <p class="empty">Nessuna prenotazione in questo giorno.</p>
+  <a [routerLink]="'/matches/new'" [queryParams]="{ date: date() }" class="button">
+    Crea una partita questo giorno
+  </a>
+} @else {
+  <ul class="match-list">
+    @for (match of matches(); track match.id) {
+      <li>
+        <a [routerLink]="['/matches', match.id]" class="match-card">
+          <span class="when">{{ match.startTime }}</span>
+          <span class="field">{{ match.field }}</span>
+          @if (matchState(match.id); as st) {
+            <span [class]="statusClass(st.status)">{{ statusLabel(st.status) }}</span>
+            <span class="count">
+              {{ st.confirmed.length }}/{{ match.requiredPlayers }}
+              @if (st.missingCount > 0) {
+                (mancano {{ st.missingCount }})
+              }
+            </span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+}

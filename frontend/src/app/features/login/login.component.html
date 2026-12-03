@@ -1,0 +1,61 @@
+<section class="login-card" aria-labelledby="login-title">
+  <div class="ball" aria-hidden="true">⚽</div>
+  <p class="eyebrow">Entra nel gruppo</p>
+  @if (!accessVerified()) {
+    <h2 id="login-title">Codice del gruppo</h2>
+    <p class="intro">Inserisci il codice condiviso per accedere alle partite.</p>
+
+    <form (ngSubmit)="verifyCode()">
+      <label for="group-code">Codice di accesso</label>
+      <input
+        id="group-code"
+        name="groupCode"
+        type="password"
+        autocomplete="current-password"
+        [ngModel]="groupCode()"
+        (ngModelChange)="groupCode.set($event)"
+        required
+      />
+      @if (error(); as message) {
+        <p class="error">{{ message }}</p>
+      }
+      <button type="submit" class="button" [disabled]="loading() || !groupCode().trim()">
+        {{ loading() ? 'Verifica…' : 'Continua' }}
+      </button>
+    </form>
+  } @else {
+    <h2 id="login-title">Chi sei?</h2>
+    <p class="intro">
+      Il codice è condiviso con il gruppo. Scegli il tuo nome per identificare le tue risposte.
+    </p>
+
+    <form (ngSubmit)="login()">
+      <label for="player">Il tuo nome</label>
+      @if (loading()) {
+        <p role="status">Caricamento giocatori…</p>
+      }
+      <select
+        id="player"
+        name="player"
+        [disabled]="loading() || matchService.state().players.length === 0"
+        [ngModel]="selectedPlayerId()"
+        (ngModelChange)="selectedPlayerId.set($event)"
+        required
+      >
+        <option value="" disabled>Seleziona un giocatore</option>
+        @for (player of matchService.state().players; track player.id) {
+          <option [value]="player.id">{{ player.name }}</option>
+        }
+      </select>
+
+      @if (error(); as message) {
+        <p class="error">{{ message }}</p>
+      }
+
+      @if (!loading() && matchService.state().players.length === 0) {
+        <button type="button" class="button secondary" (click)="verifyCode()">Riprova</button>
+      }
+      <button type="submit" class="button" [disabled]="loading() || !selectedPlayerId()">Entra</button>
+    </form>
+  }
+</section>

@@ -1,0 +1,89 @@
+/* ===== Tema "campo da calcio" ===== */
+:root {
+  --pitch: #2e7d32;
+  --pitch-dark: #1b5e20;
+  --pitch-light: #43a047;
+  --line: #ffffff;
+  --accent: #ffd54f;
+  --ink: #ffffff;
+  --surface: #16451f;
+  --surface-raised: #205a2a;
+  --muted: #e4eee5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  /* prato a strisce */
+  background: repeating-linear-gradient(
+    90deg,
+    #24672c 0px,
+    #24672c 60px,
+    #2a7132 60px,
+    #2a7132 120px
+  );
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
+h3 { font-size: 1.15rem; }
+
+.shell {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* header a campo: bordo bianco + cerchio di centrocampo */
+.shell > h1 {
+  background:
+    radial-gradient(circle at 50% 120%, transparent 34px, var(--line) 34px, var(--line) 37px, transparent 37px) center / 100% 100% no-repeat,
+    var(--pitch-dark);
+  border: 3px solid var(--line);
+  border-radius: .75rem;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+
+a {
+  color: #fff6cf;
+  text-underline-offset: .15em;
+}
+
+a:hover { color: #ffffff; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+input, select {
+  padding: .4rem .6rem;
+  border: 2px solid var(--line);
+  border-radius: .35rem;
+  font-size: 1rem;
+  background: #fff;
+  color: #1b5e20;
+}
+
+/* card partita: bordo bianco come le linee del campo */
+.match-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: .5rem;
+}
+
+.badge { padding: .2rem .65rem; border-radius: 1rem; font-size: .9rem; font-weight: 700; border: 1px solid var(--line); }
+.badge-aperta { background: #bbdefb; color: #0d47a1; }
+.badge-confermata { background: var(--accent); color: #1b5e20; }
+.badge-a_rischio { background: #ff8a65; color: #bf360c; }
+.badge-chiusa { background: #eceff1; color: #455a64; }

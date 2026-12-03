@@ -1,0 +1,10 @@
+.form { display: flex; flex-direction: column; gap: .75rem; max-width: 26rem; }
+.date-block { display: flex; flex-direction: column; gap: .5rem; max-width: 22rem; }
+.label { font-weight: 600; }
+.chosen { color: #fff1a8; }
+label { display: flex; flex-direction: column; gap: .35rem; font-size: 1rem; font-weight: 600; }
+.error { color: #ffe1e1; font-weight: 600; }
+.actions { display: flex; gap: .5rem; margin-top: .5rem; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: var(--accent, #ffd54f); color: #1b5e20; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; }
+.button.secondary { background: var(--surface); color: #fff; border: 2px solid rgba(255,255,255,.8); }
+

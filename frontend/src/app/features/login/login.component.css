@@ -1,0 +1,86 @@
+:host {
+  display: grid;
+  min-height: 55vh;
+  place-items: center;
+}
+
+.login-card {
+  width: min(100%, 28rem);
+  padding: 2rem;
+  border: 3px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, .28);
+  text-align: center;
+}
+
+.ball {
+  font-size: 3rem;
+}
+
+.eyebrow {
+  margin-bottom: .25rem;
+  color: #ffe98a;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.intro {
+  line-height: 1.5;
+  color: #f0f5f0;
+}
+
+form {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+label {
+  font-weight: 600;
+}
+
+select,
+input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid #6c7d70;
+  border-radius: .35rem;
+  background: #fff;
+  color: #17231b;
+  font: inherit;
+}
+
+.button {
+  min-height: 2.75rem;
+  margin-top: .25rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--accent);
+  color: var(--pitch-dark);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.button:disabled {
+  border: 1px solid #ffffff;
+  background: #e2e8e2;
+  color: #34443a;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0;
+  color: #ffe1e1;
+  font-weight: 600;
+}

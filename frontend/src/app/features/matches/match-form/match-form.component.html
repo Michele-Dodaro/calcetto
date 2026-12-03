@@ -1,0 +1,32 @@
+<h2>Nuova partita</h2>
+
+<form (ngSubmit)="submit()" class="form">
+  <div class="date-block">
+    <span class="label">Scegli il giorno</span>
+    <app-calendar
+      [selectedDate]="date() || null"
+      [markedDates]="matchService.matchesByDate()"
+      (daySelect)="date.set($event)"
+    />
+    @if (date()) {
+      <p class="chosen">Data selezionata: <strong>{{ date() }}</strong></p>
+    }
+  </div>
+
+  <label>Ora <input type="time" [ngModel]="startTime()" (ngModelChange)="startTime.set($event)" name="startTime" required /></label>
+  <label>Campo <input type="text" [ngModel]="field()" (ngModelChange)="field.set($event)" name="field" required /></label>
+  <label>Giocatori richiesti <input type="number" min="1" step="1" [ngModel]="requiredPlayers()" (ngModelChange)="requiredPlayers.set($event ? +$event : 0)" name="requiredPlayers" /></label>
+  <label>Chiusura risposte (minuti prima) <input type="number" min="0" [ngModel]="closeOffsetMinutes()" (ngModelChange)="closeOffsetMinutes.set($event ? +$event : 0)" name="closeOffsetMinutes" /></label>
+  <label>Allerta "a rischio" (minuti prima) <input type="number" min="0" [ngModel]="riskOffsetMinutes()" (ngModelChange)="riskOffsetMinutes.set($event ? +$event : 0)" name="riskOffsetMinutes" /></label>
+
+  @if (error(); as err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="button" [disabled]="saving()">
+      {{ saving() ? 'Salvataggio…' : 'Crea partita' }}
+    </button>
+    <a routerLink="/matches" class="button secondary">Annulla</a>
+  </div>
+</form>

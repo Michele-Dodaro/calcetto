@@ -1,0 +1,7 @@
+.match-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.match-card { display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem; border: 2px solid rgba(255,255,255,.8); border-radius: .5rem; text-decoration: none; color: #fff; background: var(--surface); }
+.match-card:hover { background: var(--surface-raised); }
+.when { font-weight: 700; }
+.count { color: #f0f5f0; }
+.empty { color: #f0f5f0; }
+.button { display: inline-block; padding: .5rem 1rem; border-radius: .5rem; background: #ffd54f; color: #1b5e20; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; }

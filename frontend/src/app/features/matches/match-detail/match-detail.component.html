@@ -1,0 +1,84 @@
+@if (match(); as m) {
+  @if (state(); as st) {
+    <a routerLink="/matches">← Tutte le partite</a>
+
+    <h2>{{ m.date }} {{ m.startTime }} — {{ m.field }}</h2>
+    <span [class]="statusClass(st.status)">{{ statusLabel(st.status) }}</span>
+
+    <p class="missing">
+      Confermati {{ st.confirmed.length }}/{{ m.requiredPlayers }}
+      @if (st.missingCount > 0) {
+        — mancano {{ st.missingCount }} posti
+      }
+    </p>
+
+    @if (closed()) {
+      <p class="notice">Risposte chiuse: non è più possibile rispondere o modificare.</p>
+    } @else if (currentPlayer(); as me) {
+      <div class="answer-row">
+        <button type="button" class="button" [disabled]="saving() || currentRsvp()?.value === 'SI'" (click)="answer('SI')">Ci sono</button>
+        <button type="button" class="button warn" [disabled]="saving() || currentRsvp()?.value === 'FORSE'" (click)="answer('FORSE')">Forse</button>
+        <button type="button" class="button secondary" [disabled]="saving() || currentRsvp()?.value === 'NO'" (click)="withdraw()">Non ci sono / Ritirati</button>
+      </div>
+      <p class="current">La tua risposta: <strong>{{ currentRsvp()?.value ?? 'nessuna' }}</strong></p>
+    } @else {
+      <p class="notice">Seleziona il tuo nome per rispondere.</p>
+    }
+
+    @if (error(); as err) {
+      <p class="error">{{ err }}</p>
+    }
+
+    <div class="grid">
+      <section>
+        <h3>Confermati ({{ st.confirmed.length }})</h3>
+        <ul>
+          @for (p of st.confirmed; track p.id) {
+            <li>{{ p.name }}</li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h3>
+          Lista d'attesa ({{ st.waitlist.length }})
+          <small>la prima "Ci sono" entra al posto libero</small>
+        </h3>
+        <ol>
+          @for (p of st.waitlist; track p.id) {
+            <li>{{ p.name }} <small>— {{ rsvpLabel(p.id) }}</small></li>
+          }
+        </ol>
+        @if (st.waitlist.length === 0) {
+          <p class="empty">Nessuno in lista d'attesa.</p>
+        }
+      </section>
+
+      <section>
+        <h3>Non ci sono ({{ st.declined.length }})</h3>
+        <ul>
+          @for (p of st.declined; track p.id) {
+            <li>{{ p.name }}</li>
+          }
+        </ul>
+        @if (st.declined.length === 0) {
+          <p class="empty">Nessuno.</p>
+        }
+      </section>
+
+      <section>
+        <h3>Non hanno risposto ({{ st.pending.length }})</h3>
+        <ul>
+          @for (p of st.pending; track p.id) {
+            <li>{{ p.name }}</li>
+          }
+        </ul>
+        @if (st.pending.length === 0) {
+          <p class="empty">Tutti hanno risposto!</p>
+        }
+      </section>
+    </div>
+  }
+} @else {
+  <p>Partita non trovata. <a routerLink="/matches">Torna alla lista</a>.</p>
+}

@@ -1,0 +1,51 @@
+<h2>Calendario partite</h2>
+
+<div class="actions">
+  <a routerLink="/matches/new" class="button">Nuova partita</a>
+</div>
+
+@if (matchService.loading()) {
+  <p class="hint" role="status">Caricamento partite…</p>
+} @else if (matchService.error(); as message) {
+  <div class="error" role="alert">
+    <p>{{ message }}</p>
+    <button type="button" class="button secondary" (click)="reload()">Riprova</button>
+  </div>
+} @else {
+<section class="cal-section">
+  <h3>Prenotazioni</h3>
+  <app-calendar
+    [disablePast]="false"
+    [markedDates]="matchService.matchesByDate()"
+    (daySelect)="openDay($event)"
+  />
+  <p class="hint">Clicca su un giorno per vedere le partite prenotate (pallino giallo = c'è una partita).</p>
+</section>
+
+<section class="list-section">
+  <h3>Tutte le partite</h3>
+  @if (matchService.matches().length === 0) {
+    <p class="empty">Nessuna partita. Creane una!</p>
+  } @else {
+    <ul class="match-list">
+      @for (match of matchService.matches(); track match.id) {
+        <li>
+          <a [routerLink]="['/matches', match.id]" class="match-card">
+            <span class="when">{{ match.date }} {{ match.startTime }}</span>
+            <span class="field">{{ match.field }}</span>
+            @if (matchState(match.id); as st) {
+              <span [class]="statusClass(st.status)">{{ statusLabel(st.status) }}</span>
+              <span class="count">
+                {{ st.confirmed.length }}/{{ match.requiredPlayers }}
+                @if (st.missingCount > 0) {
+                  (mancano {{ st.missingCount }})
+                }
+              </span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>
+}
